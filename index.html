@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mój Chór Szkolny – pobierz aplikację</title>
+<script>
+// Komputer i laptop: od razu na stronę chóru. Podgląd na laptopie: dodaj ?podglad do adresu.
+const ua = navigator.userAgent;
+const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const android = /Android/.test(ua);
+if (!ios && !android && !/Mobi/.test(ua) && !location.search.includes("podglad"))
+  location.replace("https://chorszkolnypl.netlify.app");
+</script>
+<link rel="icon" href="ikona.png">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#0c0628;color:#f3f1ff;font:1.05rem/1.55 "Chakra Petch",system-ui,sans-serif}
+.orb{position:fixed;z-index:-1;width:75vmax;height:75vmax;border-radius:50%;animation:float 11s ease-in-out infinite alternate}
+.a{background:radial-gradient(#ff2bd6aa,transparent 65%);top:-25vmax;left:-30vmax}
+.b{background:radial-gradient(#00e5ffaa,transparent 65%);bottom:-30vmax;right:-30vmax;animation-delay:-5s}
+@keyframes float{to{transform:translate(12vmax,8vmax) scale(1.15)}}
+main{max-width:30rem;margin:auto;padding:calc(1.5rem + env(safe-area-inset-top)) 1rem calc(2rem + env(safe-area-inset-bottom))}
+.glass{background:linear-gradient(135deg,#ffffff2e,#ffffff08 45%,#ffffff1a);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid #ffffff3d;border-radius:2rem;box-shadow:inset 1px 1px 1px #fff9,inset -1px -1px 8px #00e5ff55,0 18px 40px #0008;padding:1.5rem;margin-bottom:1rem}
+.hero{text-align:center}
+.hero img{width:108px;height:108px;border-radius:28px;box-shadow:0 0 35px #00e5ff99}
+h1{font-size:2.5rem;line-height:1.05;margin:1rem 0 .3rem;text-shadow:0 0 18px #ff2bd6}
+h2{font-size:1.25rem;margin:0 0 .5rem}
+.btn{display:block;position:relative;overflow:hidden;text-align:center;text-decoration:none;color:#fff;font-weight:700;font-size:1.15rem;padding:1rem;margin-top:.9rem;border-radius:3rem;border:1px solid #fff8;background:linear-gradient(90deg,#d916b0,#6a35ff);box-shadow:inset 0 2px 3px #fff9,0 0 24px #ff2bd677;transition:transform .15s}
+.btn.alt{background:#00e5ff22;box-shadow:inset 0 2px 3px #fff9,0 0 20px #00e5ff55}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fff7 50%,transparent 65%);transform:translateX(-100%);animation:shine 3.5s infinite}
+@keyframes shine{40%,100%{transform:translateX(100%)}}
+.btn:active{transform:scale(.95)}
+a:focus-visible{outline:3px solid #ffe45c;outline-offset:3px}
+ul,ol{padding-left:1.2rem;margin:0}
+small{display:block;margin-top:1rem;opacity:.8}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important}}
+.fab{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:5;font:700 1rem "Chakra Petch",sans-serif;color:#fff;background:linear-gradient(90deg,#d916b0,#6a35ff);border:1px solid #fff8;border-radius:3rem;padding:.9rem 1.2rem;box-shadow:inset 0 2px 3px #fff9,0 0 24px #ff2bd6aa}
+main{padding-bottom:6rem}
+dialog{width:min(28rem,calc(100% - 1.5rem));max-height:85vh;color:#f3f1ff;background:#1a1044e6}
+dialog::backdrop{background:#0009}
+dialog button{font:600 .95rem "Chakra Petch",sans-serif;color:#fff;background:#ffffff1c;border:1px solid #fff6;border-radius:2rem;padding:.55rem .9rem;margin:.25rem .15rem 0 0}
+dialog input{width:100%;font:1rem "Chakra Petch",sans-serif;color:#fff;background:#0006;border:1px solid #fff6;border-radius:2rem;padding:.7rem 1rem;margin-top:.8rem}
+#answer{background:#00e5ff22;border-radius:1rem;padding:.8rem 1rem;white-space:pre-line}
+</style>
+</head>
+<body>
+<div class="orb a"></div><div class="orb b"></div>
+<main>
+  <section class="glass hero">
+    <img src="ikona.png" alt="Ikona aplikacji">
+    <h1>Mój Chór Szkolny</h1>
+    <p>Wybierz, jak chcesz grać w jednej drużynie z chórem.</p>
+    <a class="btn" id="apk" href="#" role="button">Pobierz aplikację</a>
+    <a class="btn alt" href="https://chorszkolnypl.netlify.app">Otwórz stronę</a>
+    <small id="info">Android 7.0 lub nowszy, wersja 1.0.0, około 13 MB</small>
+  </section>
+  <section class="glass">
+    <h2>Twoje centrum chóru</h2>
+    <ul><li>Wydarzenia i scenariusze</li><li>Zamówienia strojów i nut</li><li>Archiwum 26/27</li></ul>
+  </section>
+</main>
+<script>
+if (ios) {
+  document.getElementById("apk").remove();
+  document.getElementById("info").textContent = "Na iPhonie i iPadzie korzystaj ze strony.";
+}
+</script>
+<dialog class="glass" id="device" aria-labelledby="dt">
+  <h2 id="dt">Jakiego urządzenia w tej chwili używasz?</h2>
+  <a class="btn" href="MojChorSzkolny.exe" download><span aria-hidden="true">💻</span> Komputer</a>
+  <a class="btn alt" href="MojChorSzkolny.apk" download><span aria-hidden="true">📱</span> Telefon</a>
+  <small>Komputer: Windows 64-bit. Telefon: Android 7.0 lub nowszy.</small>
+  <form method="dialog"><button>Zamknij</button></form>
+</dialog>
+<button class="fab" id="open">Jak zainstalować?</button>
+<dialog class="glass" id="help" aria-labelledby="ht">
+  <h2 id="ht">Pomocnik instalacji</h2>
+  <p id="answer" aria-live="polite"></p>
+  <div id="chips"></div>
+  <form id="ask"><input id="q" aria-label="Twoje pytanie" placeholder="Wpisz pytanie i naciśnij Enter"></form>
+  <form method="dialog"><button>Zamknij</button></form>
+</dialog>
+<script>
+const device = document.getElementById("device"), get = document.getElementById("apk");
+if (get) get.onclick = e => { e.preventDefault(); device.showModal(); };
+device.querySelectorAll("a").forEach(a => a.addEventListener("click", () => device.close()));
+const topics = [
+  ["Jak zainstalować?", /instal|jak|krok/, "1. Naciśnij „Pobierz aplikację” i wybierz „Telefon”.\n2. Otwórz pobrany plik.\n3. Jeśli telefon zapyta, zezwól na instalację z przeglądarki.\n4. Naciśnij „Zainstaluj”. Potem możesz wyłączyć tę zgodę."],
+  ["Gdzie jest plik?", /gdzie|plik|pobra|znale/, "Zajrzyj do aplikacji Pliki, do folderu Pobrane. Szukaj MojChorSzkolny.apk."],
+  ["Telefon blokuje", /blok|zezw|nieznan|zgod|nie (dzia|moż|moz|chce|można)|błąd|blad/, "Sprawdź komunikat telefonu. Uczniowie: poproście rodzica o pomoc. Nie wyłączajcie zabezpieczeń telefonu. Zawsze można korzystać ze strony chóru."],
+  ["Mam iPhone’a", /iphone|ipad|ios|apple/, "Pliku APK nie da się zainstalować na iPhonie ani iPadzie. Użyj przycisku „Otwórz stronę”."]
+];
+const help = document.getElementById("help"), answer = document.getElementById("answer");
+const show = text => answer.textContent = text;
+for (const [label, , text] of topics) {
+  const b = document.createElement("button");
+  b.textContent = label;
+  b.onclick = () => show(text);
+  document.getElementById("chips").append(b);
+}
+document.getElementById("open").onclick = () => { show(topics[ios ? 3 : 0][2]); help.showModal(); };
+document.getElementById("ask").onsubmit = e => {
+  e.preventDefault();
+  const q = document.getElementById("q").value.toLowerCase();
+  const hit = [3, 2, 1, 0].find(i => topics[i][1].test(q));
+  show(hit === undefined ? "Nie znam odpowiedzi na to pytanie. Wybierz temat poniżej albo zapytaj opiekuna chóru." : topics[hit][2]);
+};
+</script>
+</body>
+</html>
